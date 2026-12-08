@@ -87,7 +87,7 @@ def convertir_asiento(texto):
 def contar_asientos_libres(sala):
     libres=0
     for fila in sala:
-        for asiento in sala:
+        for asiento in fila:
             if asiento == "L":
                 libres+=1
     return libres
@@ -110,3 +110,43 @@ def pedir_cantidad(libres):
         print(f"Solo quedan {libres} asientos libres.")
         return pedir_cantidad(libres)
     return cantidad
+
+
+#funcion para pedir el asiento y marcarlo como vendido si se valida correctamente
+def pedir_asiento(sala):
+    entrada= input("Ingresa el asiento que deseas (ej. B5): ").strip().upper()
+    asiento=convertir_asiento(entrada) #retorna la fila y la columna si la entrada es correcta, de lo contrario guarda "none"
+
+    if asiento is None: #si no es correcto vuelve a correr la funcion y le pregunta de nuevo
+        print("Formato inválido. Usa una letra seguida de un número (ej. B5).")
+        return pedir_asiento(sala)
+
+    fila,columna = asiento
+    #esto es para validar q no ese asiento no este vendido
+    if not reservar(sala, fila,columna):
+        print(f"El asiento {entrada} no existe o ya está ocupado. Intenta otro.")
+        return pedir_asiento(sala)
+
+    print(f"Asiento {entrada} reservado con éxito.")
+    return entrada
+
+
+#funcion para mostrar la disponibilidad de asiento de una sala
+def disponibilidad_sala(sala):
+    libres= contar_asientos_libres(sala)
+    if libres == 0:
+        print("Esta sala esta llena.")
+        return []
+
+    mostrar_sala(sala)
+    cantidad =pedir_cantidad(libres)
+    asientos_comprados= []
+
+    for i in range(cantidad):
+        print(f"\n--- Seleccion de asiento {i+1} de {cantidad} ---")
+        asiento=pedir_asiento(sala)
+        asientos_comprados.append(asiento)
+
+    mostrar_sala(sala)
+
+    return asientos_comprados
