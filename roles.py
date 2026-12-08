@@ -1,5 +1,5 @@
 # Importamos los diccionarios iniciales desde datos.py para poder consultarlos y modificarlos
-from datos import precios_boletas, peliculas, salas, combos
+from datos import precios_boletas, peliculas, salas, combos, CONTRASENA_ADMIN
 # [PENDIENTE - ARCHIVO persistencia.py]
 # Aqui se debera importar una funcion como 'guardar_cambios()' que escriba los diccionarios
 # actualizados en un archivo (JSON o CSV) para que los cambios del administrador no se borren
@@ -161,8 +161,6 @@ def gestionar_salas():
         print("Opcion no valida.")
 # Función principal del rol Administrador (con validación de contraseña)
 def menu_administrador():
-    # [PENDIENTE]: Esta contraseña podria guardarse en datos.py para mayor orden
-    CONTRASENA_ADMIN = "admin123"
     print("\n==========================================")
     print("       ACCESO DE ADMINISTRADOR")
     print("==========================================")

@@ -7,7 +7,7 @@ def crear_sala(filas,columnas):
     sala=[]
     for i in range(filas):
         fila=[]
-        for i in range(columnas):
+        for j in range(columnas):
             fila.append("L")
         sala.append(fila)
     return sala
@@ -82,3 +82,31 @@ def convertir_asiento(texto):
     columna=int(numero_texto)-1
 
     return fila, columna
+
+#funcion para contar lo asientos libres
+def contar_asientos_libres(sala):
+    libres=0
+    for fila in sala:
+        for asiento in sala:
+            if asiento == "L":
+                libres+=1
+    return libres
+
+#aqui creo una funcion recursiva para validar que la respuesta del cliente si sea lo que se pide, en este caso
+#con numeros. Si la respuesta es invalida, vuelve a preguntar de manera automatica hasta q el usuario ingrese una respuesta
+#valida
+def pedir_entero_positivo(mensaje):  #el mesaje corresponde a la preunta q se le realiza al usuario
+    entrada= input(mensaje).strip()
+    if entrada.isdigit() and int(entrada) > 0: #aqui se valida que si sea un numero positivo
+        return int(entrada) #retorna la respuesta valida
+    print("Entrada inválida. Por favor escribe un número mayor a 0.")
+    return pedir_entero_positivo(mensaje) #vuelve a correr la funcion si la respuesta fue invalida
+
+
+#esta junto a la funcion "contar_asientos_libres" garantizan que el cliente no compre mas boletas de las q quedan libres en la sala
+def pedir_cantidad(libres):
+    cantidad= pedir_entero_positivo(f"¿Cuántas boletas deseas comprar? (máximo {libres}): ")
+    if cantidad>libres:
+        print(f"Solo quedan {libres} asientos libres.")
+        return pedir_cantidad(libres)
+    return cantidad
