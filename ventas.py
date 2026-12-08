@@ -42,6 +42,7 @@ def mostrar_sala(sala):
         print(linea)#dentro del ciclo pq debe imprimir fila por fila
 
 
+
 #funcion para reservar un asiento
 def reservar(sala,fila,columna):
 
@@ -81,31 +82,3 @@ def convertir_asiento(texto):
     columna=int(numero_texto)-1
 
     return fila, columna
-
-
-
-if __name__ == "__main__":
-    salas_estado = crear_todas_las_salas()
-    sala = salas_estado[1]
-
-    # Pruebas de conversión
-    print(convertir_asiento("A1"))     # (0, 0)
-    print(convertir_asiento("b5"))     # (1, 4) - funciona en minúscula
-    print(convertir_asiento("J22"))    # (9, 21)
-    print(convertir_asiento("5B"))     # None - formato al revés
-    print(convertir_asiento("B"))      # None - falta el número
-    print(convertir_asiento(""))       # None - vacío
-
-    # Prueba combinada: convertir + reservar
-    asiento = input("Escribe un asiento para reservar (ej. B5): ")
-    coords = convertir_asiento(asiento)
-    if coords is None:
-        print("Formato inválido.")
-    else:
-        fila, columna = coords
-        if reservar(sala, fila, columna):
-            print(f"Asiento {asiento.upper()} reservado con éxito.")
-        else:
-            print("Ese asiento no existe o ya está ocupado.")
-
-    mostrar_sala(sala)

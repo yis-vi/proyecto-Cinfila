@@ -35,7 +35,7 @@ def modificar_precios():
     print("1. Precio de boletas (2D, 3D, 4D)")
     print("2. Precio de combos de confiteria")
     sub_opcion = input("Seleccione una opcion: ")
-    if sub_opcion = "1":
+    if sub_opcion == "1":
         # Mostramos los formatos actuales antes de pedir el cambio
         for formato, precio in precios_boletas.items():
             print(f"Formato {formato}: ${precio:,}")
@@ -172,4 +172,4 @@ def menu_administrador():
         print("Acceso denegado: Contraseña incorrecta.")
         return
     # Ciclo infinito para que el administrador pueda hacer varios cambios seguidos hasta que decida salir
-    while True:
+    #while True:
