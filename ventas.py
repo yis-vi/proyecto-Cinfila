@@ -73,7 +73,7 @@ def convertir_asiento(texto):
     numero_texto= texto[1:] #el numero es todo lo qva despues de la primera letra
 
     #verifica q el primero sea una letra(A-Z) y el resto sean solo dígitos
-    #.isalpha pregunta si no es una letra y .isdigit si no es un numero
+    #.isalpha pregunta si es una letra y .isdigit si es un numero
     if not letra.isalpha() or not numero_texto.isdigit():
         return None
 
