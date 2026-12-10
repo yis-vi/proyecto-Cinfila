@@ -1,4 +1,4 @@
-# ===== IMPORTACIONES Y CONSTANTES =====
+# ===== IMPORTACIONES Y CONSTANTES ======
 import os
 from datetime import datetime
 
