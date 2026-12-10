@@ -34,9 +34,9 @@ Cinfila simula un autoservicio de cine por consola, programado en Python. En una
 
 | Fecha | Parte | Responsable | Avance |
 |---|---|---|---|
-| 10/12/2026 | `ventas.py` (Opción C) | Mateo Ruiz Palencia | Cálculo del cobro de boletas y combos, descuento UNAL, recibo `.txt`, registro en `ventas.csv`, función `procesar_compra()` para la interfaz y flujo de compra por consola |
-| 08/12/2026 | `datos.py` y `salas.py` (Opción A) | Viviana Bellaizan Valencia | Datos iniciales, matrices de salas, reservas y validaciones recursivas |
-| 06/12/2026 | Modo administrador (Opción B) | Karen Maya | Funciones para ver el estado del cine y modificar precios, películas y salas. Falta el ciclo del menú, la persistencia en archivos y el reinicio de asientos |
+| 10/12/2026 | `ventas.py`  | Mateo Ruiz Palencia | Cálculo del cobro de boletas y combos, descuento UNAL, recibo `.txt`, registro en `ventas.csv`, función `procesar_compra()` para la interfaz y flujo de compra por consola |
+| 08/12/2026 | `datos.py` y `salas.py`  | Viviana Bellaizan Valencia | Datos iniciales, matrices de salas, reservas y validaciones recursivas |
+| 06/12/2026 | Modo administrador | Karen Maya | Funciones para ver el estado del cine y modificar precios, películas y salas. Falta el ciclo del menú, la persistencia en archivos y el reinicio de asientos |
 | _por completar_ | Interfaz gráfica | Samuel Gabriel Medina Arciniegas | Conexión de los botones con `procesar_compra()` |
 
 ## Pendiente
