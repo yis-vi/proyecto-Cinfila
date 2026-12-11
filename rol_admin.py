@@ -1,8 +1,8 @@
 import os
 import json
 from datos import precios_boletas, peliculas, salas, combos, CONTRASENA_ADMIN
-from salas import crear_sala
-from ventas import pedir_opcion_valida, pedir_entero_positivo
+from ventas import pedir_opcion_valida
+from salas import crear_sala, pedir_entero_positivo
 
 ARCHIVO_DATOS = "datos_cine.json"
 
