@@ -72,3 +72,32 @@ def mostrar_resumen_cliente(id_pelicula, id_sala, asientos, carrito_combos, es_u
     #ruta_recibo viene dentro del diccionario que retorna procesar_compra() en ventas.py
     print(f"Recibo generado:  {resultado['ruta_recibo']}")
     print("=" * 46)
+
+#para coordinar el recorrido desde elegir pelicula hasta comprobante del cliente
+def menu_cliente(salas_estado):
+    #desempaquetarla pelicula y la sala elegidas
+    id_pelicula, id_sala = elegir_pelicula_y_sala(salas_estado)
+    #obtener matriz de filas y columnas ("L" y "X") correspondiente a esa sala
+    matriz_sala = salas_estado[id_sala]
+
+    #disponibilidad_sala muestra las sillas, valida recursivamente y devuelve la lista de asientos reservados
+    asientos = disponibilidad_sala(matriz_sala)
+    #si la sala estaba llena o no se reservaron sillas, la lista llega vacia y salimos sin cobrar
+    if not asientos:
+        print("No se completo la reserva de asientos. Volviendo al menu...")
+        return None
+
+    #pedir_combos() pregunta recursivamente si desea combos y retorna un diccionario {id_combo: cantidad}
+    carrito_combos = pedir_combos()
+    #pedir_si_no() valida que responda 's' o 'n' y devuelve True o False
+    es_unal = pedir_si_no("Eres estudiante de la Universidad Nacional de Colombia?")
+
+    #procesar_compra() calcula totales, crea el recibo .txt y guarda la fila en ventas.csv
+    resultado = procesar_compra(id_pelicula, asientos, carrito_combos, es_unal)
+    mostrar_resumen_cliente(id_pelicula, id_sala, asientos, carrito_combos, es_unal, resultado)
+
+    #si el cliente quiere hacer otra compra, volvemos a ejecutar menu_cliente
+    if pedir_si_no("Deseas realizar otra compra?"):
+        return menu_cliente(salas_estado)
+
+    return resultado
