@@ -23,3 +23,20 @@ def mostrar_cartelera():
         print(f"   Formato: {formato} | Sala asignada: {info['sala']} | Boleta: ${precio:,}")
         #dibujamos una linea de guiones de 46 caracteres para separar cada pelicula visualmente
         print("-" * 46)
+
+#permite al cliente elegir una pelicula de la cartelera y verifica su sala asignada
+def elegir_pelicula_y_sala(salas_estado):
+    mostrar_cartelera()
+    #list(peliculas.keys()) convierte los ids en una lista de opciones validas
+    id_pelicula = pedir_opcion_valida("Selecciona el numero de la pelicula: ", list(peliculas.keys()))
+    info_peli = peliculas[id_pelicula]
+    id_sala = info_peli["sala"]
+
+    #si el administrador cambio una sala y ese numero ya no existe en salas_estado, pedimos una valida
+    if id_sala not in salas_estado:
+        print(f"La sala {id_sala} no esta disponible en este momento.")
+        id_sala = pedir_opcion_valida("Elige otra sala disponible: ", list(salas_estado.keys()))
+
+    print(f"\nHas elegido '{info_peli['Titulo']}' en la Sala {id_sala} ({salas[id_sala]['tipo']}).")
+    #retornamos dos valores para usarlos en el flujo principal de compra
+    return id_pelicula, id_sala
