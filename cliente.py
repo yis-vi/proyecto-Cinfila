@@ -40,3 +40,35 @@ def elegir_pelicula_y_sala(salas_estado):
     print(f"\nHas elegido '{info_peli['Titulo']}' en la Sala {id_sala} ({salas[id_sala]['tipo']}).")
     #retornamos dos valores para usarlos en el flujo principal de compra
     return id_pelicula, id_sala
+#mostrar en consola el detalle completo de la compra antes de finalizar
+def mostrar_resumen_cliente(id_pelicula, id_sala, asientos, carrito_combos, es_unal, resultado):
+    peli = peliculas[id_pelicula]
+    # 46 para mantener el mismo estilo del encabezado
+    print("\n" + "=" * 46)
+    print("           RESUMEN DE TU COMPRA")
+    print("=" * 46)
+    print(f"Pelicula:         {peli['Titulo']}")
+    print(f"Sala:             {id_sala} ({peli['formato']})")
+    #", ".join(asientos) une la lista de sillas en un solo texto separado por comas
+    print(f"Asientos:         {', '.join(asientos)}")
+    print(f"Subtotal boletas: ${resultado['subtotal_boletas']:,}")
+    print(f"Subtotal combos:  ${resultado['subtotal_combos']:,}")
+
+    #solo entramos a este bloque si el diccionario carrito_combos no esta vacio
+    if carrito_combos:
+        print("Combos llevados:")
+        for id_c, cant in carrito_combos.items():
+            #multiplicamos el precio unitario del combo por la cantidad elegida
+            print(f"  - {cant} x {combos[id_c]['nombre']} (${combos[id_c]['precio'] * cant:,})")
+
+    #si es_unal es True, calculamos el porcentaje entero (0.10 * 100 = 10%) y mostramos el ahorro
+    if es_unal:
+        print(f"Descuento UNAL ({int(descuento_unal * 100)}%): -${resultado['descuento']:,}")
+    else:
+        print("Descuento UNAL:   No aplicado")
+
+    print("-" * 46)
+    print(f"TOTAL A PAGAR:    ${resultado['total']:,}")
+    #ruta_recibo viene dentro del diccionario que retorna procesar_compra() en ventas.py
+    print(f"Recibo generado:  {resultado['ruta_recibo']}")
+    print("=" * 46)
