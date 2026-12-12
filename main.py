@@ -1,11 +1,11 @@
-from salas import crear_todas_las_salas
+from archivos import cargar_todo
 from ventas import pedir_opcion_valida
 from rol_admin import menu_administrador
 from cliente import menu_cliente
 
 
 def main():
-    salas_estado = crear_todas_las_salas()
+    salas_estado = cargar_todo()
 
     while True:
         print("\n==========================================")
