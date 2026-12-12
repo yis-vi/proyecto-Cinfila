@@ -28,4 +28,3 @@ descuento_unal= 0.10
 
 #contraseña del rol de admin 
 CONTRASENA_ADMIN = "admin123"
-
