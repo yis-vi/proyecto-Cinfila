@@ -1,14 +1,9 @@
-# salas.py - Matrices de las salas, reservas de asientos y validaciones recursivas
-# Responsable: Viviana
-
 from datos import salas
 
-LETRAS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"  # la fila 0 es la A, la 1 es la B, etc.
 
-
-# ===== CREAR LAS SALAS (MATRICES) =====
+# Creacion de salas (matrices)
+# Aqui creamos solo una sala, recibe cuantas filas y columnas tiene y devuelve la matriz
 def crear_sala(filas, columnas):
-    """Crea una matriz de filas x columnas con todos los asientos libres ("L")."""
     sala = []
     for i in range(filas):
         fila = []
@@ -18,83 +13,91 @@ def crear_sala(filas, columnas):
     return sala
 
 
+# Aqui creamos las 5 salas, recorre el diccionario "salas" de datos.py para obtener los datos de filas y columnas
+# y se los pasa a la funcion "crear_sala" para crear cada matriz
 def crear_todas_las_salas():
-    """Crea la matriz de cada sala usando las filas y columnas de datos.py."""
     salas_estado = {}
-    for numero, datos_sala in salas.items():
-        salas_estado[numero] = crear_sala(datos_sala["filas"], datos_sala["columnas"])
+    for numero, datos in salas.items():
+        salas_estado[numero] = crear_sala(datos["filas"], datos["columnas"])
     return salas_estado
 
 
-# ===== MOSTRAR LA SALA =====
+# Mostrar las salas por consola
 def mostrar_sala(sala):
-    """Imprime la sala. L = libre, X = ocupado."""
-    encabezado = "   "
+    encabezado = "    "
+
+    # Mostrar los numeros de las columnas (empiezan desde 1, no 0)
     for numero in range(1, len(sala[0]) + 1):
-        if numero < 10:
-            encabezado = encabezado + str(numero) + "  "
-        else:
-            encabezado = encabezado + str(numero) + " "
+        encabezado += f"{numero:3}"  # Reserva 3 espacios para que quede alineado
     print(encabezado)
 
+    # Mostrar las letras de las filas
     for i in range(len(sala)):
-        linea = LETRAS[i] + "  "
-        for asiento in sala[i]:
-            linea = linea + asiento + "  "
+        letra = chr(65 + i)  # 65 = "A", 66 = "B", etc.
+        linea = f"{letra}   "
+        for asientos in sala[i]:
+            linea += f"{asientos:>3}"  # Alinea la letra a la derecha con el numero de columna
         print(linea)
 
 
-# ===== RESERVAS =====
+# Funcion para reservar un asiento
 def reservar(sala, fila, columna):
-    """Marca el asiento como ocupado. Devuelve False si no existe o ya está ocupado."""
+    # Revisa si la fila o la columna esta en el tamaño establecido de la sala
     if fila < 0 or fila >= len(sala) or columna < 0 or columna >= len(sala[0]):
         return False
+
+    # Revisa si el asiento ya fue vendido
     if sala[fila][columna] == "X":
         return False
+
+    # Si paso ambos filtros, marca el asiento y confirma la reserva
     sala[fila][columna] = "X"
     return True
 
 
+# Funcion para convertir el asiento ingresado por el usuario (ej: B8 o A11) a numero de fila y columna
+# Devuelve None si el formato no es valido
 def convertir_asiento(texto):
-    """Convierte un texto como B8 en [fila, columna] = [1, 7]. Devuelve None si no es válido."""
-    texto = texto.strip().upper()
+    texto = texto.strip().upper()  # Quita espacios sobrantes y convierte a mayuscula
+
+    # Debe tener al menos 2 caracteres (1 letra + 1 numero)
     if len(texto) < 2:
         return None
+
     letra = texto[0]
-    numero_texto = texto[1:]
-    if not numero_texto.isdigit():
+    numero_texto = texto[1:]  # El numero es todo lo que va despues de la primera letra
+
+    # Verifica que el primero sea una letra (A-Z) y el resto sean solo digitos
+    if not ("A" <= letra <= "Z") or not numero_texto.isdigit():
         return None
 
-    fila = -1
-    for i in range(len(LETRAS)):
-        if LETRAS[i] == letra:
-            fila = i
-    if fila == -1:
-        return None
-
+    # ord devuelve el codigo numerico de la letra
+    fila = ord(letra) - ord("A")
     columna = int(numero_texto) - 1
-    return [fila, columna]
+
+    return fila, columna
 
 
+# Funcion para contar los asientos libres
 def contar_asientos_libres(sala):
     libres = 0
     for fila in sala:
         for asiento in fila:
             if asiento == "L":
-                libres = libres + 1
+                libres += 1
     return libres
 
 
-# ===== VALIDACIONES RECURSIVAS =====
-# Si el dato es inválido, la función se llama a sí misma y vuelve a preguntar.
+# Funcion recursiva para validar que la respuesta sea un numero entero positivo
 def pedir_entero_positivo(mensaje):
     entrada = input(mensaje).strip()
     if entrada.isdigit() and int(entrada) > 0:
         return int(entrada)
-    print("Entrada inválida. Escribe un número mayor a 0.")
+    print("Entrada inválida. Por favor escribe un número mayor a 0.")
     return pedir_entero_positivo(mensaje)
 
 
+# Funcion recursiva para validar opciones numericas de un menu
 def pedir_opcion_valida(mensaje, opciones_validas):
     entrada = input(mensaje).strip()
     if entrada.isdigit() and int(entrada) in opciones_validas:
@@ -103,43 +106,57 @@ def pedir_opcion_valida(mensaje, opciones_validas):
     return pedir_opcion_valida(mensaje, opciones_validas)
 
 
+# Funcion recursiva para preguntas de si o no
 def pedir_si_no(mensaje):
-    entrada = input(mensaje + " (s/n): ").strip().lower()
-    if entrada == "s" or entrada == "si" or entrada == "sí":
+    entrada = input(f"{mensaje} (s/n): ").strip().lower()
+    if entrada in ("s", "si", "sí"):
         return True
-    if entrada == "n" or entrada == "no":
+    if entrada in ("n", "no"):
         return False
-    print("Responde 's' o 'n'.")
+    print("Entrada inválida. Responde 's' o 'n'.")
     return pedir_si_no(mensaje)
 
 
+# Garantiza que el cliente no compre mas boletas de las que quedan libres en la sala
 def pedir_cantidad(libres):
-    """Pide cuántas boletas comprar, sin pasarse de los asientos libres."""
-    cantidad = pedir_entero_positivo("¿Cuántas boletas deseas comprar? (máximo " + str(libres) + "): ")
+    cantidad = pedir_entero_positivo(f"¿Cuántas boletas deseas comprar? (máximo {libres}): ")
     if cantidad > libres:
-        print("Solo quedan " + str(libres) + " asientos libres.")
+        print(f"Solo quedan {libres} asientos libres.")
         return pedir_cantidad(libres)
     return cantidad
 
 
+# Funcion para pedir el asiento y marcarlo como vendido distinguiendo cada tipo de error
 def pedir_asiento(sala):
-    """Pide un asiento (ej. B5) y lo reserva. Si es inválido u ocupado, vuelve a pedir."""
     entrada = input("Ingresa el asiento que deseas (ej. B5): ").strip().upper()
     asiento = convertir_asiento(entrada)
+
+    # 1. Validar formato (letra + numero)
     if asiento is None:
         print("Formato inválido. Usa una letra seguida de un número (ej. B5).")
         return pedir_asiento(sala)
 
-    if not reservar(sala, asiento[0], asiento[1]):
-        print("El asiento " + entrada + " no existe o ya está ocupado. Intenta otro.")
+    fila, columna = asiento
+
+    # 2. Validar que el asiento exista dentro de los limites de la sala
+    if fila < 0 or fila >= len(sala) or columna < 0 or columna >= len(sala[0]):
+        ultima_fila = chr(65 + len(sala) - 1)
+        print(f"El asiento {entrada} no existe en esta sala (filas A-{ultima_fila}, columnas 1-{len(sala[0])}).")
         return pedir_asiento(sala)
 
-    print("Asiento " + entrada + " reservado con éxito.")
+    # 3. Validar si el asiento ya esta ocupado
+    if sala[fila][columna] == "X":
+        print(f"El asiento {entrada} ya está ocupado. Por favor elige otro.")
+        return pedir_asiento(sala)
+
+    # 4. Si paso todos los filtros, reservar
+    reservar(sala, fila, columna)
+    print(f"Asiento {entrada} reservado con éxito.")
     return entrada
 
 
+# Funcion para mostrar la disponibilidad de asientos de una sala
 def disponibilidad_sala(sala):
-    """Muestra la sala, pide cuántas boletas y los asientos. Devuelve la lista de asientos."""
     libres = contar_asientos_libres(sala)
     if libres == 0:
         print("Esta sala está llena.")
@@ -148,9 +165,11 @@ def disponibilidad_sala(sala):
     mostrar_sala(sala)
     cantidad = pedir_cantidad(libres)
     asientos_comprados = []
+
     for i in range(cantidad):
-        print("\n--- Selección de asiento " + str(i + 1) + " de " + str(cantidad) + " ---")
+        print(f"\n--- Selección de asiento {i + 1} de {cantidad} ---")
         asiento = pedir_asiento(sala)
         asientos_comprados.append(asiento)
         mostrar_sala(sala)
+
     return asientos_comprados

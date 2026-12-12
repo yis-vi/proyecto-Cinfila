@@ -8,7 +8,6 @@ peliculas={
     5:{"Titulo": "La bella y Medina", "duracion": 185,"clasificacion": +7, "formato": "4D", "sala": 5}
 }
 
-
 salas={
     1:{"tipo": "2D convencional","filas":10, "columnas": 22},
     2:{"tipo": "2D convencional","filas":10, "columnas": 22},
@@ -29,3 +28,4 @@ descuento_unal= 0.10
 
 #contraseña del rol de admin 
 CONTRASENA_ADMIN = "admin123"
+
