@@ -1,48 +1,9 @@
-import os
-import json
 from datos import precios_boletas, peliculas, salas, combos, CONTRASENA_ADMIN
 from ventas import pedir_opcion_valida
 from salas import crear_sala, pedir_entero_positivo
 
-ARCHIVO_DATOS = "datos_cine.json"
 
-
-#guarda los cambios en un archivo json
-def guardar_cambios():
-    estado = {
-        "precios_boletas": precios_boletas,
-        "peliculas": {str(k): v for k, v in peliculas.items()},
-        "salas": {str(k): v for k, v in salas.items()},
-        "combos": {str(k): v for k, v in combos.items()},
-    }
-    with open(ARCHIVO_DATOS, "w", encoding="utf-8") as f:
-        json.dump(estado, f, indent=4, ensure_ascii=False)
-
-
-#carga los cambios guardados desde el json si existe
-def cargar_cambios():
-    if not os.path.exists(ARCHIVO_DATOS):
-        return
-    with open(ARCHIVO_DATOS, "r", encoding="utf-8") as f:
-        estado = json.load(f)
-
-    precios_boletas.clear()
-    precios_boletas.update(estado["precios_boletas"])
-
-    peliculas.clear()
-    for k, v in estado["peliculas"].items():
-        peliculas[int(k)] = v
-
-    salas.clear()
-    for k, v in estado["salas"].items():
-        salas[int(k)] = v
-
-    combos.clear()
-    for k, v in estado["combos"].items():
-        combos[int(k)] = v
-
-
-#reinicia los asientos de una sala a libre ("L")
+# Reinicia los asientos de una sala a libre ("L")
 def reiniciar_sala(salas_estado, id_sala):
     if salas_estado is not None and id_sala in salas_estado:
         filas = salas[id_sala]["filas"]
@@ -50,7 +11,7 @@ def reiniciar_sala(salas_estado, id_sala):
         salas_estado[id_sala] = crear_sala(filas, columnas)
 
 
-#muestra el estado actual de precios, peliculas, salas y combos
+# Muestra el estado actual de precios, peliculas, salas y combos
 def ver_informacion_actual():
     print("\n--- ESTADO ACTUAL DEL CINE ---")
     print("\n[Precios de Boletas]")
@@ -70,7 +31,7 @@ def ver_informacion_actual():
         print(f"  {id_c}. {info['nombre']} ({info['incluye']}) -> ${info['precio']:,}")
 
 
-#modifica precios de boletas o de combos y guarda en json
+# Modifica precios de boletas o de combos directamente en los diccionarios
 def modificar_precios():
     print("\n--- MODIFICAR PRECIOS ---")
     print("1. Precio de boletas (2D, 3D, 4D)")
@@ -84,7 +45,6 @@ def modificar_precios():
         if formato_elegido in precios_boletas:
             nuevo_precio = pedir_entero_positivo(f"Ingrese el nuevo precio para {formato_elegido}: ")
             precios_boletas[formato_elegido] = nuevo_precio
-            guardar_cambios()
             print(f"Nuevo precio de {formato_elegido}: ${precios_boletas[formato_elegido]:,}")
         else:
             print("Error: Ese formato no existe.")
@@ -95,11 +55,10 @@ def modificar_precios():
         id_combo = pedir_opcion_valida("Ingrese el ID del combo a modificar: ", list(combos.keys()))
         nuevo_precio = pedir_entero_positivo(f"Ingrese el nuevo precio para '{combos[id_combo]['nombre']}': ")
         combos[id_combo]["precio"] = nuevo_precio
-        guardar_cambios()
         print("Precio del combo actualizado con exito.")
 
 
-#edita una pelicula existente o agrega una nueva
+# Edita una pelicula existente o agrega una nueva
 def gestionar_peliculas(salas_estado=None):
     print("\n--- GESTION DE PELICULAS ---")
     for id_p, datos_p in peliculas.items():
@@ -130,7 +89,6 @@ def gestionar_peliculas(salas_estado=None):
         }
         reiniciar_sala(salas_estado, sala_anterior)
         reiniciar_sala(salas_estado, nueva_sala)
-        guardar_cambios()
         print(f"Pelicula #{id_p} actualizada con exito.")
 
     elif accion == 2:
@@ -152,11 +110,10 @@ def gestionar_peliculas(salas_estado=None):
             "sala": sala,
         }
         reiniciar_sala(salas_estado, sala)
-        guardar_cambios()
         print(f"Pelicula '{titulo}' agregada con exito.")
 
 
-#reasigna sala a una pelicula, cambia tipo de sala o reinicia asientos
+# Reasigna sala a una pelicula, cambia tipo de sala o reinicia asientos
 def gestionar_salas(salas_estado=None):
     print("\n--- GESTION DE SALAS ---")
     print("1. Reasignar la sala de una pelicula")
@@ -173,7 +130,6 @@ def gestionar_salas(salas_estado=None):
         peliculas[id_p]["sala"] = nueva_sala
         reiniciar_sala(salas_estado, sala_anterior)
         reiniciar_sala(salas_estado, nueva_sala)
-        guardar_cambios()
         print(f"Ahora '{peliculas[id_p]['Titulo']}' se proyectara en la Sala {nueva_sala}.")
 
     elif accion == 2:
@@ -182,7 +138,6 @@ def gestionar_salas(salas_estado=None):
         id_s = pedir_opcion_valida("Ingrese el numero de sala a modificar: ", list(salas.keys()))
         nuevo_tipo = input("Ingrese el nuevo tipo (ej. 2D convencional, 3D convencional, DINAMAX 4D): ").strip()
         salas[id_s]["tipo"] = nuevo_tipo
-        guardar_cambios()
         print(f"Sala {id_s} actualizada a '{nuevo_tipo}'.")
 
     elif accion == 3:
@@ -191,7 +146,7 @@ def gestionar_salas(salas_estado=None):
         print(f"Asientos de la Sala {id_s} reiniciados a libres ('L').")
 
 
-#menu principal del rol administrador con ciclo continuo
+# Menu principal del rol administrador con ciclo continuo
 def menu_administrador(salas_estado=None):
     print("\n==========================================")
     print("       ACCESO DE ADMINISTRADOR")
