@@ -2,7 +2,7 @@
 # Responsable: Karen
 
 from datos import precios_boletas, peliculas, salas, combos, CONTRASENA_ADMIN
-from salas import crear_sala, pedir_opcion_valida, pedir_entero_positivo
+from salas import crear_sala, pedir_opcion_valida, pedir_entero_positivo, pedir_si_no
 from ventas import reporte_ventas
 from archivos import guardar_todo
 
@@ -77,13 +77,45 @@ def pedir_datos_pelicula():
             "formato": formato, "sala": sala}
 
 
+def eliminar_pelicula(salas_estado):
+    print("\n--- ELIMINAR PELÍCULA ---")
+    if len(peliculas) <= 1:
+        print("No se puede eliminar: debe quedar al menos una película en cartelera.")
+        return
+
+    for id_p, info in peliculas.items():
+        print(str(id_p) + ". " + info["Titulo"] + " (Formato: " + info["formato"]
+              + " | Sala: " + str(info["sala"]) + ")")
+
+    id_p = pedir_opcion_valida("ID de la película a eliminar: ", list(peliculas.keys()))
+    titulo = peliculas[id_p]["Titulo"]
+    sala_liberada = peliculas[id_p]["sala"]
+
+    if not pedir_si_no("¿Seguro que deseas eliminar '" + titulo + "'?"):
+        print("Operación cancelada.")
+        return
+
+    del peliculas[id_p]
+
+    # Solo se reinician los asientos si ninguna otra película usa esa sala
+    sala_en_uso = False
+    for info in peliculas.values():
+        if info["sala"] == sala_liberada:
+            sala_en_uso = True
+    if not sala_en_uso:
+        reiniciar_sala(salas_estado, sala_liberada)
+
+    print("Película '" + titulo + "' eliminada. La sala " + str(sala_liberada) + " quedó disponible.")
+
+
 def gestionar_peliculas(salas_estado):
     print("\n--- GESTIÓN DE PELÍCULAS ---")
     for id_p, info in peliculas.items():
         print(str(id_p) + ". " + info["Titulo"] + " (Formato: " + info["formato"] + " | Sala: " + str(info["sala"]) + ")")
     print("\n1. Cambiar los datos de una película")
     print("2. Agregar una película nueva")
-    accion = pedir_opcion_valida("Selecciona una opción: ", [1, 2])
+    print("3. Eliminar una película")
+    accion = pedir_opcion_valida("Selecciona una opción: ", [1, 2, 3])
 
     if accion == 1:
         id_p = pedir_opcion_valida("ID de la película a cambiar: ", list(peliculas.keys()))
@@ -96,7 +128,7 @@ def gestionar_peliculas(salas_estado):
         reiniciar_sala(salas_estado, sala_anterior)
         reiniciar_sala(salas_estado, nuevos_datos["sala"])
         print("Película #" + str(id_p) + " actualizada.")
-    else:
+    elif accion == 2:
         if len(peliculas) > 0:
             nuevo_id = max(list(peliculas.keys())) + 1
         else:
@@ -107,6 +139,8 @@ def gestionar_peliculas(salas_estado):
         peliculas[nuevo_id] = nuevos_datos
         reiniciar_sala(salas_estado, nuevos_datos["sala"])
         print("Película '" + nuevos_datos["Titulo"] + "' agregada.")
+    else:
+        eliminar_pelicula(salas_estado)
 
 
 def gestionar_salas(salas_estado):
