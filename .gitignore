@@ -1,2 +1,12 @@
 __pycache__/
-ticket_*.txt
+
+*.pyc
+precios.txt
+peliculas.txt
+combos.txt
+salas.txt
+asientos_sala_*.txt
+contador.txt
+recibo_*.txt
+ventas.csv
+datos_cine.json
