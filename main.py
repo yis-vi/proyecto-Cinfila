@@ -1,3 +1,8 @@
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
+
 from archivos import cargar_todo
 from ventas import pedir_opcion_valida
 from rol_admin import menu_administrador
